@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'source/RelicsOfEternity-0.5.0-source.zip'
+      - 'source/RelicsOfEternity-0.5.0-source.tar.gz.b64.*'
       - '.github/workflows/build.yml'
   workflow_dispatch:
 
@@ -18,14 +18,15 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Verify and extract source archive
+      - name: Reassemble and extract source archive
         run: |
-          test -f source/RelicsOfEternity-0.5.0-source.zip || {
-            echo "::error::Upload RelicsOfEternity-0.5.0-source.zip to the repository at source/RelicsOfEternity-0.5.0-source.zip, then push or run this workflow again."
+          test -f source/RelicsOfEternity-0.5.0-source.tar.gz.b64.00 || {
+            echo "::error::Source archive chunks are missing."
             exit 1
           }
+          cat source/RelicsOfEternity-0.5.0-source.tar.gz.b64.* | base64 --decode > /tmp/relics-source.tar.gz
           mkdir -p workspace
-          unzip -q source/RelicsOfEternity-0.5.0-source.zip -d workspace
+          tar -xzf /tmp/relics-source.tar.gz -C workspace
 
       - name: Set up Java 21
         uses: actions/setup-java@v5
