@@ -27,6 +27,10 @@ replace("src/main/java/com/relicsofeternity/passives/RelicPassiveService.java",
 replace("src/main/java/com/relicsofeternity/passives/RelicPassiveService.java",
         "attacker.serverLevel()", "attacker.level()")
 
+# isDay() maps to the Yarn name; Mojang mappings use isBrightOutside().
+replace("src/main/java/com/relicsofeternity/passives/RelicPassiveService.java",
+        "player.level().isDay()", "player.level().isBrightOutside()")
+
 # ResourceKey#location() is now ResourceKey#identifier().
 replace("src/main/java/com/relicsofeternity/uniqueness/RelicLootService.java",
         "key.location()", "key.identifier()")
