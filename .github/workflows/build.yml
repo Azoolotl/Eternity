@@ -28,6 +28,9 @@ jobs:
           mkdir -p workspace
           tar -xzf /tmp/relics-source.tar.gz -C workspace
 
+      - name: Pin published Fabric Loom version
+        run: sed -i "s/version '1.14'/version '1.14.10'/" workspace/RelicsOfEternity/build.gradle
+
       - name: Set up Java 21
         uses: actions/setup-java@v5
         with:
