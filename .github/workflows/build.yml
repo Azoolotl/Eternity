@@ -3,6 +3,9 @@ name: Build Relics of Eternity
 on:
   push:
     branches: [main]
+    paths:
+      - 'source/RelicsOfEternity-0.5.0-source.zip'
+      - '.github/workflows/build.yml'
   workflow_dispatch:
 
 permissions:
